@@ -2273,6 +2273,18 @@
             gap: 24px;
         }
 
+        .contacto-items-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 32px;
+        }
+
+        .contacto-items-row .contacto-item {
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+
         .contacto-item {
             display: flex;
             align-items: center;
@@ -3546,37 +3558,39 @@
                 </div>
                 <div class="contacto-right">
                     <div class="contacto-card" id="contacto-card">
-                        <div class="contacto-item">
-                            <div class="contacto-item-icon">
-                                <img src="images/instagram-icon.jpg" alt="Instagram Logo"
-                                    style="width: 34px; height: 34px; object-fit: contain;">
+                        <div class="contacto-items-row">
+                            <div class="contacto-item">
+                                <div class="contacto-item-icon">
+                                    <img src="images/instagram-icon.jpg" alt="Instagram Logo"
+                                        style="width: 34px; height: 34px; object-fit: contain;">
+                                </div>
+                                <div class="contacto-item-text">
+                                    <h4>Instagram</h4>
+                                    <a href="https://www.instagram.com/lamaquineria.3d" target="_blank"
+                                        rel="noopener">@lamaquineria.3d</a>
+                                </div>
                             </div>
-                            <div class="contacto-item-text">
-                                <h4>Instagram</h4>
-                                <a href="https://www.instagram.com/lamaquineria.3d" target="_blank"
-                                    rel="noopener">@lamaquineria.3d</a>
+                            <div class="contacto-item" id="contacto-item-whatsapp">
+                                <div class="contacto-item-icon">
+                                    <img src="images/whatsapp-logo.png" alt="WhatsApp Logo"
+                                        style="width: 30px; height: 30px; object-fit: contain;">
+                                </div>
+                                <div class="contacto-item-text">
+                                    <h4>WhatsApp</h4>
+                                    <a href="https://wa.me/5491177410661" target="_blank"
+                                        rel="noopener">+54 11 7741-0661</a>
+                                </div>
                             </div>
-                        </div>
-                        <div class="contacto-item" id="contacto-item-whatsapp">
-                            <div class="contacto-item-icon">
-                                <img src="images/whatsapp-logo.png" alt="WhatsApp Logo"
-                                    style="width: 30px; height: 30px; object-fit: contain;">
-                            </div>
-                            <div class="contacto-item-text">
-                                <h4>WhatsApp</h4>
-                                <a href="https://wa.me/5491177410661" target="_blank"
-                                    rel="noopener">+54 11 7741-0661</a>
-                            </div>
-                        </div>
-                        <div class="contacto-item" id="contacto-item-tienda">
-                            <div class="contacto-item-icon">
-                                <img src="images/mercadolibre-icon.jpg" alt="MercadoLibre Logo"
-                                    style="width: 34px; height: 34px; object-fit: contain;">
-                            </div>
-                            <div class="contacto-item-text">
-                                <h4>Mercado Libre</h4>
-                                <a href="https://www.mercadolibre.com.ar" target="_blank" rel="noopener"
-                                    data-i18n="con.ml_link">Visitar tienda oficial</a>
+                            <div class="contacto-item" id="contacto-item-tienda">
+                                <div class="contacto-item-icon">
+                                    <img src="images/mercadolibre-icon.jpg" alt="MercadoLibre Logo"
+                                        style="width: 34px; height: 34px; object-fit: contain;">
+                                </div>
+                                <div class="contacto-item-text">
+                                    <h4>Mercado Libre</h4>
+                                    <a href="https://www.mercadolibre.com.ar" target="_blank" rel="noopener"
+                                        data-i18n="con.ml_link">Visitar tienda oficial</a>
+                                </div>
                             </div>
                         </div>
                     </div>
