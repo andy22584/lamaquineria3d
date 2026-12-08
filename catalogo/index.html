@@ -221,7 +221,7 @@
     .card-foto-wrap img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         transition: transform .4s ease;
     }
 
@@ -316,8 +316,11 @@
 
     .carrusel {
         position: relative;
-        aspect-ratio: 4 / 3;
-        max-height: 45vh;
+        width: auto;
+        height: min(48vh, 420px);
+        aspect-ratio: 3 / 4;
+        max-width: 100%;
+        margin: 0 auto;
         border-radius: 14px;
         overflow: hidden;
         background: rgba(0, 0, 0, .3);
