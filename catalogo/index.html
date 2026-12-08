@@ -5,19 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catálogo de productos · La Maquinería 3D</title>
-<meta name="description" content="Catálogo de productos impresos en 3D de La Maquinería 3D: fotos, modelo 3D interactivo, tamaño y precio de cada pieza.">
+<meta name="description" content="Catálogo de productos impresos en 3D de La Maquinería 3D: fotos, tamaño y precio de cada pieza.">
 <link rel="icon" href="../images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
 <style>
     :root {
         --magenta: #E0006A;
@@ -322,20 +314,6 @@
     .modal h2 { margin: 0 0 4px; font-size: 1.4rem; padding-right: 30px; }
     .modal .modal-meta { color: var(--gray-300); margin: 0 0 18px; font-size: .9rem; }
 
-    .modal-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .modal-tab {
-        font-family: inherit;
-        font-size: .85rem;
-        font-weight: 700;
-        padding: 8px 16px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, .15);
-        background: rgba(255, 255, 255, .05);
-        color: var(--gray-300);
-        cursor: pointer;
-    }
-    .modal-tab.active { background: var(--magenta); color: var(--white); border-color: transparent; }
-
     .carrusel {
         position: relative;
         aspect-ratio: 4 / 3;
@@ -386,27 +364,6 @@
     }
     .carrusel-dots span.active { background: var(--magenta-light); }
 
-    .visor-wrap {
-        position: relative;
-        aspect-ratio: 4 / 3;
-        border-radius: 14px;
-        overflow: hidden;
-        background: #060a1c;
-    }
-    .visor-wrap canvas { display: block; width: 100%; height: 100%; }
-    .visor-estado {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--gray-300);
-        font-size: .85rem;
-        text-align: center;
-        padding: 0 20px;
-        pointer-events: none;
-    }
-
     .modal-desc { margin: 18px 0; color: var(--gray-300); font-size: .92rem; line-height: 1.5; }
 
     .modal-footer {
@@ -444,25 +401,12 @@
             <h2 id="modal-nombre"></h2>
             <p class="modal-meta" id="modal-categoria"></p>
 
-            <div class="modal-tabs">
-                <button type="button" class="modal-tab active" data-tab="fotos">Fotos</button>
-                <button type="button" class="modal-tab" data-tab="visor">Visor 3D</button>
+            <div class="carrusel">
+                <div class="carrusel-track" id="carrusel-track"></div>
+                <button type="button" class="carrusel-nav carrusel-prev" id="carrusel-prev">‹</button>
+                <button type="button" class="carrusel-nav carrusel-next" id="carrusel-next">›</button>
             </div>
-
-            <div id="panel-fotos">
-                <div class="carrusel">
-                    <div class="carrusel-track" id="carrusel-track"></div>
-                    <button type="button" class="carrusel-nav carrusel-prev" id="carrusel-prev">‹</button>
-                    <button type="button" class="carrusel-nav carrusel-next" id="carrusel-next">›</button>
-                </div>
-                <div class="carrusel-dots" id="carrusel-dots"></div>
-            </div>
-
-            <div id="panel-visor" style="display:none;">
-                <div class="visor-wrap" id="visor-wrap">
-                    <p class="visor-estado" id="visor-estado">Cargando modelo 3D…</p>
-                </div>
-            </div>
+            <div class="carrusel-dots" id="carrusel-dots"></div>
 
             <p class="modal-desc" id="modal-desc"></p>
 
@@ -474,11 +418,6 @@
     </div>
 
     <script type="module">
-        import * as THREE from 'three';
-        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-        import { STLLoader } from 'three/addons/loaders/STLLoader.js';
-        import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-
         const tabsEl = document.getElementById('tabs');
         const gridEl = document.getElementById('grid');
         const estadoEl = document.getElementById('estado-carga');
@@ -560,13 +499,8 @@
         const modalPrecio = document.getElementById('modal-precio');
         const carruselTrack = document.getElementById('carrusel-track');
         const carruselDots = document.getElementById('carrusel-dots');
-        const panelFotos = document.getElementById('panel-fotos');
-        const panelVisor = document.getElementById('panel-visor');
-
-        let productoActual = null;
 
         function abrirModal(producto, categoria) {
-            productoActual = producto;
             modalNombre.textContent = producto.nombre;
             modalCategoria.textContent = categoria.nombre;
             modalDesc.textContent = producto.descripcion || '';
@@ -584,12 +518,6 @@
                 if (i === 0) dot.classList.add('active');
                 carruselDots.appendChild(dot);
             });
-
-            document.querySelectorAll('.modal-tab').forEach((t) => t.classList.remove('active'));
-            document.querySelector('[data-tab="fotos"]').classList.add('active');
-            panelFotos.style.display = '';
-            panelVisor.style.display = 'none';
-            visorCargado = false;
 
             backdrop.classList.add('active');
         }
@@ -613,115 +541,6 @@
                 d.classList.toggle('active', idx === i);
             });
         });
-
-        document.querySelectorAll('.modal-tab').forEach((tab) => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.modal-tab').forEach((t) => t.classList.remove('active'));
-                tab.classList.add('active');
-                const esVisor = tab.dataset.tab === 'visor';
-                panelFotos.style.display = esVisor ? 'none' : '';
-                panelVisor.style.display = esVisor ? '' : 'none';
-                if (esVisor) cargarVisor(productoActual);
-            });
-        });
-
-        // ----- Visor 3D (three.js, STL o 3MF según extensión) -----
-
-        let renderer, scene, camera, controls, resizeObserver;
-        let visorCargado = false;
-
-        function iniciarVisorSiHaceFalta() {
-            if (renderer) return;
-            const wrap = document.getElementById('visor-wrap');
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            wrap.appendChild(renderer.domElement);
-
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
-
-            scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2b6d, 1.1));
-            const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
-            dirLight.position.set(1, 1.5, 1);
-            scene.add(dirLight);
-
-            controls = new OrbitControls(camera, renderer.domElement);
-            controls.enableDamping = true;
-
-            resizeObserver = new ResizeObserver(() => ajustarTamano());
-            resizeObserver.observe(wrap);
-            ajustarTamano();
-
-            function animar() {
-                requestAnimationFrame(animar);
-                controls.update();
-                renderer.render(scene, camera);
-            }
-            animar();
-        }
-
-        function ajustarTamano() {
-            const wrap = document.getElementById('visor-wrap');
-            const w = wrap.clientWidth;
-            const h = wrap.clientHeight;
-            if (!w || !h || !renderer) return;
-            renderer.setSize(w, h);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-        }
-
-        let objetoActual = null;
-
-        function centrarYEncuadrar(objeto) {
-            const box = new THREE.Box3().setFromObject(objeto);
-            const centro = box.getCenter(new THREE.Vector3());
-            const tamano = box.getSize(new THREE.Vector3());
-            objeto.position.sub(centro);
-            const radio = Math.max(tamano.x, tamano.y, tamano.z) || 1;
-            camera.position.set(radio * 1.4, radio * 1.1, radio * 1.4);
-            camera.near = radio / 100;
-            camera.far = radio * 100;
-            camera.updateProjectionMatrix();
-            controls.target.set(0, 0, 0);
-            controls.update();
-        }
-
-        function cargarVisor(producto) {
-            iniciarVisorSiHaceFalta();
-            if (visorCargado) { ajustarTamano(); return; }
-            visorCargado = true;
-
-            const estadoEl = document.getElementById('visor-estado');
-            estadoEl.style.display = '';
-            estadoEl.textContent = 'Cargando modelo 3D…';
-
-            if (objetoActual) { scene.remove(objetoActual); objetoActual = null; }
-
-            const url = urlAsset(producto.modelo);
-            const esStl = /\.stl$/i.test(url);
-            const material = new THREE.MeshStandardMaterial({ color: 0xe0006a, metalness: 0.1, roughness: 0.55 });
-
-            const alTerminar = (objeto) => {
-                objetoActual = objeto;
-                scene.add(objeto);
-                centrarYEncuadrar(objeto);
-                estadoEl.style.display = 'none';
-            };
-            const alFallar = () => {
-                estadoEl.textContent = 'No se pudo cargar el modelo 3D de este producto.';
-            };
-
-            if (esStl) {
-                new STLLoader().load(url, (geometria) => {
-                    alTerminar(new THREE.Mesh(geometria, material));
-                }, undefined, alFallar);
-            } else {
-                new ThreeMFLoader().load(url, (grupo) => {
-                    grupo.rotation.x = -Math.PI / 2;
-                    alTerminar(grupo);
-                }, undefined, alFallar);
-            }
-        }
 
         // ----- Carga inicial -----
 
