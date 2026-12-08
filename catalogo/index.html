@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de productos · La Maquinería 3D</title>
+<meta name="description" content="Catálogo de productos impresos en 3D de La Maquinería 3D: fotos, modelo 3D interactivo, tamaño y precio de cada pieza.">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+    :root {
+        --magenta: #E0006A;
+        --magenta-light: #FF2E8E;
+        --magenta-dark: #A8004F;
+        --navy: #1A2B6D;
+        --navy-light: #253BA0;
+        --navy-dark: #0F1A44;
+        --white: #FFFFFF;
+        --gray-300: rgba(255, 255, 255, .72);
+        --gray-500: rgba(255, 255, 255, .5);
+        --font: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--navy-dark);
+        color: var(--white);
+        min-height: 100vh;
+    }
+
+    body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+        background-size: 48px 48px;
+        z-index: 0;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px clamp(16px, 4vw, 48px);
+    }
+
+    .topbar-volver {
+        font-size: .85rem;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--gray-300);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .topbar-volver:hover { color: var(--white); }
+
+    .topbar-logo { height: clamp(28px, 5vw, 36px); }
+
+    header.hero {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        text-align: center;
+        padding: 24px clamp(16px, 4vw, 48px) 48px;
+    }
+
+    header.hero::before,
+    header.hero::after {
+        content: '';
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: .35;
+        z-index: -1;
+        animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    header.hero::before {
+        background: var(--magenta);
+        top: -160px;
+        left: -120px;
+    }
+
+    header.hero::after {
+        background: var(--navy-light);
+        bottom: -200px;
+        right: -140px;
+        animation-delay: -8s;
+    }
+
+    @keyframes drift {
+        from { transform: translate(0, 0) scale(1); }
+        to { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .eyebrow {
+        display: inline-block;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--magenta-light);
+        background: rgba(224, 0, 106, .12);
+        border: 1px solid rgba(224, 0, 106, .35);
+        border-radius: 999px;
+        padding: 6px 16px;
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        margin: 0;
+        text-wrap: balance;
+    }
+
+    h1 .accent { color: var(--magenta-light); }
+
+    .tabs {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        padding: 0 clamp(16px, 4vw, 48px) 36px;
+    }
+
+    .tab {
+        font-family: inherit;
+        font-size: .9rem;
+        font-weight: 600;
+        color: var(--gray-300);
+        background: rgba(255, 255, 255, .05);
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 999px;
+        padding: 9px 20px;
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+
+    .tab:hover { color: var(--white); border-color: rgba(255, 255, 255, .3); }
+
+    .tab.active {
+        color: var(--white);
+        background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-dark) 100%);
+        border-color: transparent;
+    }
+
+    main {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 48px) 80px;
+    }
+
+    .estado {
+        text-align: center;
+        color: var(--gray-500);
+        padding: 60px 16px;
+        font-size: .95rem;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, .04);
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 18px;
+        cursor: pointer;
+        transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .25); }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--magenta) 0%, var(--navy-light) 100%);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .3s ease;
+    }
+
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-foto-wrap {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: rgba(0, 0, 0, .25);
+    }
+
+    .card-foto-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+
+    .card:hover .card-foto-wrap img { transform: scale(1.06); }
+
+    .badge-count {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        font-size: .7rem;
+        font-weight: 700;
+        background: rgba(15, 26, 68, .85);
+        padding: 3px 9px;
+        border-radius: 999px;
+    }
+
+    .card-body { padding: 16px; }
+    .card-body h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card-meta {
+        margin: 0 0 14px;
+        font-size: .82rem;
+        color: var(--gray-300);
+    }
+
+    .card-precio {
+        font-weight: 800;
+        color: var(--magenta-light);
+        font-size: 1.05rem;
+    }
+
+    .btn {
+        font-family: inherit;
+        font-size: .82rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 999px;
+        padding: 9px 18px;
+        cursor: pointer;
+    }
+
+    .btn-ver {
+        width: 100%;
+        margin-top: 12px;
+        background: rgba(255, 255, 255, .08);
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, .15);
+    }
+
+    .card:hover .btn-ver { background: var(--magenta); border-color: var(--magenta); }
+
+    .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 24, .78);
+        backdrop-filter: blur(6px);
+        z-index: 50;
+        align-items: center;
+        justify-content: center;
+        padding: max(16px, env(safe-area-inset-top, 0px)) 16px;
+        overflow-y: auto;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal {
+        position: relative;
+        width: 100%;
+        max-width: 780px;
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 20px;
+        padding: 24px clamp(18px, 4vw, 32px) 28px;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 14px; right: 14px;
+        width: 32px; height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .15);
+        color: var(--white);
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .modal h2 { margin: 0 0 4px; font-size: 1.4rem; padding-right: 30px; }
+    .modal .modal-meta { color: var(--gray-300); margin: 0 0 18px; font-size: .9rem; }
+
+    .modal-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .modal-tab {
+        font-family: inherit;
+        font-size: .85rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, .15);
+        background: rgba(255, 255, 255, .05);
+        color: var(--gray-300);
+        cursor: pointer;
+    }
+    .modal-tab.active { background: var(--magenta); color: var(--white); border-color: transparent; }
+
+    .carrusel {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, .3);
+    }
+
+    .carrusel-track {
+        display: flex;
+        height: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .carrusel-track img {
+        width: 100%;
+        height: 100%;
+        flex: 0 0 100%;
+        object-fit: contain;
+        scroll-snap-align: start;
+    }
+
+    .carrusel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        background: rgba(15, 26, 68, .7);
+        border: 1px solid rgba(255, 255, 255, .2);
+        color: var(--white);
+        cursor: pointer;
+    }
+    .carrusel-prev { left: 10px; }
+    .carrusel-next { right: 10px; }
+
+    .carrusel-dots {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    .carrusel-dots span {
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .25);
+    }
+    .carrusel-dots span.active { background: var(--magenta-light); }
+
+    .visor-wrap {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #060a1c;
+    }
+    .visor-wrap canvas { display: block; width: 100%; height: 100%; }
+    .visor-estado {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray-300);
+        font-size: .85rem;
+        text-align: center;
+        padding: 0 20px;
+        pointer-events: none;
+    }
+
+    .modal-desc { margin: 18px 0; color: var(--gray-300); font-size: .92rem; line-height: 1.5; }
+
+    .modal-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        padding-top: 16px;
+    }
+    .modal-footer .precio { font-size: 1.3rem; font-weight: 800; color: var(--magenta-light); }
+</style>
+</head>
+
+<body>
+    <div class="topbar">
+        <a class="topbar-volver" href="../index.html#inicio">← www.lamaquineria3d.com.ar</a>
+        <img src="../images/logo-blanco.png" alt="La Maquinería 3D" class="topbar-logo">
+    </div>
+
+    <header class="hero">
+        <span class="eyebrow" id="eyebrow-count">Catálogo</span>
+        <h1>Catálogo de <span class="accent">productos</span></h1>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+
+    <main>
+        <p class="estado" id="estado-carga">Cargando catálogo…</p>
+        <div class="grid" id="grid"></div>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop">
+        <div class="modal">
+            <button type="button" class="modal-close" id="modal-cerrar" aria-label="Cerrar">✕</button>
+            <h2 id="modal-nombre"></h2>
+            <p class="modal-meta" id="modal-categoria"></p>
+
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab active" data-tab="fotos">Fotos</button>
+                <button type="button" class="modal-tab" data-tab="visor">Visor 3D</button>
+            </div>
+
+            <div id="panel-fotos">
+                <div class="carrusel">
+                    <div class="carrusel-track" id="carrusel-track"></div>
+                    <button type="button" class="carrusel-nav carrusel-prev" id="carrusel-prev">‹</button>
+                    <button type="button" class="carrusel-nav carrusel-next" id="carrusel-next">›</button>
+                </div>
+                <div class="carrusel-dots" id="carrusel-dots"></div>
+            </div>
+
+            <div id="panel-visor" style="display:none;">
+                <div class="visor-wrap" id="visor-wrap">
+                    <p class="visor-estado" id="visor-estado">Cargando modelo 3D…</p>
+                </div>
+            </div>
+
+            <p class="modal-desc" id="modal-desc"></p>
+
+            <div class="modal-footer">
+                <span id="modal-tamano"></span>
+                <span class="precio" id="modal-precio"></span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+        import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
+
+        const tabsEl = document.getElementById('tabs');
+        const gridEl = document.getElementById('grid');
+        const estadoEl = document.getElementById('estado-carga');
+        const eyebrowEl = document.getElementById('eyebrow-count');
+
+        let categorias = [];
+        let categoriaActiva = null;
+
+        function formatearPrecio(precio, moneda) {
+            const simbolo = moneda === 'USD' ? 'US$' : '$';
+            return `${simbolo}${Number(precio).toLocaleString('es-AR')}`;
+        }
+
+        function urlAsset(pathRepoRelativo) {
+            // Los paths vienen del editor del panel como "catalogo/productos/<id>/..."
+            // (asi los necesita la API de GitHub) -- acá se usan como ruta absoluta
+            // del sitio para que funcionen sin importar bajo qué subruta se sirva esta página.
+            return '/' + pathRepoRelativo;
+        }
+
+        function renderizarTabs() {
+            tabsEl.innerHTML = '';
+            categorias.forEach((cat) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tab' + (cat.nombre === categoriaActiva ? ' active' : '');
+                btn.textContent = `${cat.nombre} (${cat.productos.length})`;
+                btn.addEventListener('click', () => {
+                    categoriaActiva = cat.nombre;
+                    renderizarTabs();
+                    renderizarGrid();
+                });
+                tabsEl.appendChild(btn);
+            });
+        }
+
+        function renderizarGrid() {
+            const cat = categorias.find((c) => c.nombre === categoriaActiva);
+            gridEl.innerHTML = '';
+            if (!cat || cat.productos.length === 0) {
+                estadoEl.textContent = 'Todavía no hay productos publicados en esta categoría.';
+                estadoEl.style.display = '';
+                return;
+            }
+            estadoEl.style.display = 'none';
+            cat.productos.forEach((p) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-foto-wrap">
+                        <img src="${urlAsset(p.fotos[0])}" alt="${escaparHtml(p.nombre)}" loading="lazy">
+                        ${p.fotos.length > 1 ? `<span class="badge-count">1 / ${p.fotos.length} fotos</span>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <h3>${escaparHtml(p.nombre)}</h3>
+                        <p class="card-meta">${escaparHtml(cat.nombre)} · ${escaparHtml(p.tamano)}</p>
+                        <span class="card-precio">${formatearPrecio(p.precio, p.moneda)}</span>
+                        <button type="button" class="btn btn-ver">Ver producto</button>
+                    </div>
+                `;
+                card.addEventListener('click', () => abrirModal(p, cat));
+                gridEl.appendChild(card);
+            });
+        }
+
+        function escaparHtml(valor) {
+            const div = document.createElement('div');
+            div.textContent = valor == null ? '' : String(valor);
+            return div.innerHTML;
+        }
+
+        // ----- Modal: fotos + descripción -----
+
+        const backdrop = document.getElementById('modal-backdrop');
+        const modalNombre = document.getElementById('modal-nombre');
+        const modalCategoria = document.getElementById('modal-categoria');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalTamano = document.getElementById('modal-tamano');
+        const modalPrecio = document.getElementById('modal-precio');
+        const carruselTrack = document.getElementById('carrusel-track');
+        const carruselDots = document.getElementById('carrusel-dots');
+        const panelFotos = document.getElementById('panel-fotos');
+        const panelVisor = document.getElementById('panel-visor');
+
+        let productoActual = null;
+
+        function abrirModal(producto, categoria) {
+            productoActual = producto;
+            modalNombre.textContent = producto.nombre;
+            modalCategoria.textContent = categoria.nombre;
+            modalDesc.textContent = producto.descripcion || '';
+            modalTamano.textContent = producto.tamano;
+            modalPrecio.textContent = formatearPrecio(producto.precio, producto.moneda);
+
+            carruselTrack.innerHTML = '';
+            carruselDots.innerHTML = '';
+            producto.fotos.forEach((foto, i) => {
+                const img = document.createElement('img');
+                img.src = urlAsset(foto);
+                img.alt = `${producto.nombre} (${i + 1})`;
+                carruselTrack.appendChild(img);
+                const dot = document.createElement('span');
+                if (i === 0) dot.classList.add('active');
+                carruselDots.appendChild(dot);
+            });
+
+            document.querySelectorAll('.modal-tab').forEach((t) => t.classList.remove('active'));
+            document.querySelector('[data-tab="fotos"]').classList.add('active');
+            panelFotos.style.display = '';
+            panelVisor.style.display = 'none';
+            visorCargado = false;
+
+            backdrop.classList.add('active');
+        }
+
+        document.getElementById('modal-cerrar').addEventListener('click', () => {
+            backdrop.classList.remove('active');
+        });
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) backdrop.classList.remove('active');
+        });
+
+        document.getElementById('carrusel-prev').addEventListener('click', () => {
+            carruselTrack.scrollBy({ left: -carruselTrack.clientWidth, behavior: 'smooth' });
+        });
+        document.getElementById('carrusel-next').addEventListener('click', () => {
+            carruselTrack.scrollBy({ left: carruselTrack.clientWidth, behavior: 'smooth' });
+        });
+        carruselTrack.addEventListener('scroll', () => {
+            const i = Math.round(carruselTrack.scrollLeft / carruselTrack.clientWidth);
+            document.querySelectorAll('#carrusel-dots span').forEach((d, idx) => {
+                d.classList.toggle('active', idx === i);
+            });
+        });
+
+        document.querySelectorAll('.modal-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.modal-tab').forEach((t) => t.classList.remove('active'));
+                tab.classList.add('active');
+                const esVisor = tab.dataset.tab === 'visor';
+                panelFotos.style.display = esVisor ? 'none' : '';
+                panelVisor.style.display = esVisor ? '' : 'none';
+                if (esVisor) cargarVisor(productoActual);
+            });
+        });
+
+        // ----- Visor 3D (three.js, STL o 3MF según extensión) -----
+
+        let renderer, scene, camera, controls, resizeObserver;
+        let visorCargado = false;
+
+        function iniciarVisorSiHaceFalta() {
+            if (renderer) return;
+            const wrap = document.getElementById('visor-wrap');
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            wrap.appendChild(renderer.domElement);
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
+
+            scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2b6d, 1.1));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            dirLight.position.set(1, 1.5, 1);
+            scene.add(dirLight);
+
+            controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+
+            resizeObserver = new ResizeObserver(() => ajustarTamano());
+            resizeObserver.observe(wrap);
+            ajustarTamano();
+
+            function animar() {
+                requestAnimationFrame(animar);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animar();
+        }
+
+        function ajustarTamano() {
+            const wrap = document.getElementById('visor-wrap');
+            const w = wrap.clientWidth;
+            const h = wrap.clientHeight;
+            if (!w || !h || !renderer) return;
+            renderer.setSize(w, h);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+        }
+
+        let objetoActual = null;
+
+        function centrarYEncuadrar(objeto) {
+            const box = new THREE.Box3().setFromObject(objeto);
+            const centro = box.getCenter(new THREE.Vector3());
+            const tamano = box.getSize(new THREE.Vector3());
+            objeto.position.sub(centro);
+            const radio = Math.max(tamano.x, tamano.y, tamano.z) || 1;
+            camera.position.set(radio * 1.4, radio * 1.1, radio * 1.4);
+            camera.near = radio / 100;
+            camera.far = radio * 100;
+            camera.updateProjectionMatrix();
+            controls.target.set(0, 0, 0);
+            controls.update();
+        }
+
+        function cargarVisor(producto) {
+            iniciarVisorSiHaceFalta();
+            if (visorCargado) { ajustarTamano(); return; }
+            visorCargado = true;
+
+            const estadoEl = document.getElementById('visor-estado');
+            estadoEl.style.display = '';
+            estadoEl.textContent = 'Cargando modelo 3D…';
+
+            if (objetoActual) { scene.remove(objetoActual); objetoActual = null; }
+
+            const url = urlAsset(producto.modelo);
+            const esStl = /\.stl$/i.test(url);
+            const material = new THREE.MeshStandardMaterial({ color: 0xe0006a, metalness: 0.1, roughness: 0.55 });
+
+            const alTerminar = (objeto) => {
+                objetoActual = objeto;
+                scene.add(objeto);
+                centrarYEncuadrar(objeto);
+                estadoEl.style.display = 'none';
+            };
+            const alFallar = () => {
+                estadoEl.textContent = 'No se pudo cargar el modelo 3D de este producto.';
+            };
+
+            if (esStl) {
+                new STLLoader().load(url, (geometria) => {
+                    alTerminar(new THREE.Mesh(geometria, material));
+                }, undefined, alFallar);
+            } else {
+                new ThreeMFLoader().load(url, (grupo) => {
+                    grupo.rotation.x = -Math.PI / 2;
+                    alTerminar(grupo);
+                }, undefined, alFallar);
+            }
+        }
+
+        // ----- Carga inicial -----
+
+        async function init() {
+            try {
+                const res = await fetch('data.json');
+                const data = await res.json();
+                categorias = data.categorias || [];
+            } catch (err) {
+                estadoEl.textContent = 'No se pudo cargar el catálogo. Probá de nuevo más tarde.';
+                return;
+            }
+
+            const totalProductos = categorias.reduce((acc, c) => acc + c.productos.length, 0);
+            eyebrowEl.textContent = `${categorias.length} categorías · ${totalProductos} productos`;
+
+            if (categorias.length === 0) {
+                estadoEl.textContent = 'Todavía no hay productos publicados.';
+                return;
+            }
+            categoriaActiva = categorias[0].nombre;
+            renderizarTabs();
+            renderizarGrid();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
