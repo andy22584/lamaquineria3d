@@ -474,7 +474,7 @@
                     </div>
                     <div class="card-body">
                         <h3>${escaparHtml(p.nombre)}</h3>
-                        <p class="card-meta">${escaparHtml(cat.nombre)} · ${escaparHtml(p.tamano)}</p>
+                        <p class="card-meta">${[cat.nombre, p.tamano].filter(Boolean).map(escaparHtml).join(' · ')}</p>
                         <span class="card-precio">${formatearPrecio(p.precio, p.moneda)}</span>
                         <button type="button" class="btn btn-ver">Ver producto</button>
                     </div>
