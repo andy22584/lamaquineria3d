@@ -1,9 +1,20 @@
 {
   "categorias": [
-    { "nombre": "Cortantes Cerámica", "productos": [] },
-    { "nombre": "Figuras", "productos": [] },
-    { "nombre": "Home & Deco", "productos": [] },
-    { "nombre": "Light Boxes", "productos": [] },
-    { "nombre": "Sensoriales", "productos": [] }
+    {
+      "nombre": "Figuras",
+      "productos": []
+    },
+    {
+      "nombre": "Home & Deco",
+      "productos": []
+    },
+    {
+      "nombre": "Light Boxes",
+      "productos": []
+    },
+    {
+      "nombre": "Sensoriales",
+      "productos": []
+    }
   ]
 }
