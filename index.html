@@ -252,7 +252,7 @@
         }
 
         .nav-inner {
-            max-width: 1100px;
+            max-width: 1240px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -276,16 +276,18 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
         }
 
         .nav-links a {
             position: relative;
-            padding: 8px 14px;
+            padding: 8px 10px;
             border-radius: 8px;
             font-size: .9rem;
             font-weight: 500;
             color: var(--gray-700);
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: var(--transition);
         }
 
@@ -298,12 +300,14 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 9px 20px;
+            padding: 9px 16px;
             background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-dark) 100%);
             color: var(--white) !important;
             border-radius: 8px;
             font-size: .9rem;
             font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: transform var(--spring), box-shadow var(--transition), background var(--transition);
             margin-left: 8px;
         }
