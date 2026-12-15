@@ -135,6 +135,18 @@
             "catalogo/productos/toy-story-2c6b37/foto-3.jpeg"
           ],
           "descripcion": "Cortantes para Galletitas Toy Story"
+        },
+        {
+          "id": "spiderman-19caa8",
+          "nombre": "Spiderman",
+          "categoria": "Cortantes Galletitas",
+          "tamano": "",
+          "precio": 1500.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/spiderman-19caa8/foto-1.jpeg"
+          ],
+          "descripcion": "Cortantes para Galletitas Spiderman"
         }
       ]
     }
