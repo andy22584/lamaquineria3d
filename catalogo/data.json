@@ -18,7 +18,20 @@
     },
     {
       "nombre": "Cortantes para Cerámica",
-      "productos": []
+      "productos": [
+        {
+          "id": "plantas-e3d6bd",
+          "nombre": "Plantas",
+          "categoria": "Cortantes para Cerámica",
+          "tamano": "",
+          "precio": 8000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/plantas-e3d6bd/foto-1.jpeg"
+          ],
+          "descripcion": "Pack de 18 cortantes para cerámica"
+        }
+      ]
     }
   ]
 }
