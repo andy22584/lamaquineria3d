@@ -96,6 +96,18 @@
             "catalogo/productos/flexi-star-720b4d/foto-1.jpeg"
           ],
           "descripcion": "Estrella de Mar"
+        },
+        {
+          "id": "fidget-estrella-ea97aa",
+          "nombre": "Fidget Estrella",
+          "categoria": "Sensoriales",
+          "tamano": "",
+          "precio": 8000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/fidget-estrella-ea97aa/foto-1.jpeg"
+          ],
+          "descripcion": "Fidget Estrella"
         }
       ]
     },
