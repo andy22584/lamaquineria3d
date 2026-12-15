@@ -54,6 +54,18 @@
             "catalogo/productos/cocina-da2573/foto-1.jpeg"
           ],
           "descripcion": "Pack de 9 cortantes para cerámica"
+        },
+        {
+          "id": "rodillos-chicos-849fe5",
+          "nombre": "Rodillos Chicos",
+          "categoria": "Cortantes para Cerámica",
+          "tamano": "",
+          "precio": 15000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/rodillos-chicos-849fe5/foto-1.jpeg"
+          ],
+          "descripcion": "Kit 3 rodillos intercambiables con mango"
         }
       ]
     }
