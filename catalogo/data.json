@@ -96,6 +96,18 @@
             "catalogo/productos/rodillos-grandes-0bd786/foto-7.jpeg"
           ],
           "descripcion": "Rodillos grandes para Cerámica. Varios modelos."
+        },
+        {
+          "id": "criaturas-marinas-9fb3e2",
+          "nombre": "Criaturas marinas",
+          "categoria": "Cortantes para Cerámica",
+          "tamano": "",
+          "precio": 10000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/criaturas-marinas-9fb3e2/foto-1.jpeg"
+          ],
+          "descripcion": "Pack de 9 cortantes"
         }
       ]
     }
