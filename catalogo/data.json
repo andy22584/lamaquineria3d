@@ -2,7 +2,20 @@
   "categorias": [
     {
       "nombre": "Figuras",
-      "productos": []
+      "productos": [
+        {
+          "id": "caja-redonda-con-tapa-644088",
+          "nombre": "Caja redonda con Tapa",
+          "categoria": "Figuras",
+          "tamano": "",
+          "precio": 18000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/caja-redonda-con-tapa-644088/foto-1.jpeg"
+          ],
+          "descripcion": "Caja redonda con Tapa"
+        }
+      ]
     },
     {
       "nombre": "Home & Deco",
