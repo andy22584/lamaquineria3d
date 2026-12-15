@@ -84,7 +84,20 @@
     },
     {
       "nombre": "Sensoriales",
-      "productos": []
+      "productos": [
+        {
+          "id": "flexi-star-720b4d",
+          "nombre": "Flexi Star",
+          "categoria": "Sensoriales",
+          "tamano": "",
+          "precio": 15000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/flexi-star-720b4d/foto-1.jpeg"
+          ],
+          "descripcion": "Estrella de Mar"
+        }
+      ]
     },
     {
       "nombre": "Cortantes para Cerámica",
