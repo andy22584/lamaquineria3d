@@ -2,7 +2,20 @@
   "categorias": [
     {
       "nombre": "Figuras",
-      "productos": []
+      "productos": [
+        {
+          "id": "r2d2-c8b76f",
+          "nombre": "R2D2",
+          "categoria": "Figuras",
+          "tamano": "",
+          "precio": 70000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/r2d2-c8b76f/foto-1.jpeg"
+          ],
+          "descripcion": "R2D2 Gigante para display"
+        }
+      ]
     },
     {
       "nombre": "Home & Deco",
