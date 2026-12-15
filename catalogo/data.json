@@ -78,6 +78,24 @@
             "catalogo/productos/casas-498d47/foto-1.jpeg"
           ],
           "descripcion": "Kit de 4 cortantes"
+        },
+        {
+          "id": "rodillos-grandes-0bd786",
+          "nombre": "Rodillos Grandes",
+          "categoria": "Cortantes para Cerámica",
+          "tamano": "",
+          "precio": 5000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/rodillos-grandes-0bd786/foto-1.jpeg",
+            "catalogo/productos/rodillos-grandes-0bd786/foto-2.jpeg",
+            "catalogo/productos/rodillos-grandes-0bd786/foto-3.jpeg",
+            "catalogo/productos/rodillos-grandes-0bd786/foto-4.jpeg",
+            "catalogo/productos/rodillos-grandes-0bd786/foto-5.jpeg",
+            "catalogo/productos/rodillos-grandes-0bd786/foto-6.jpeg",
+            "catalogo/productos/rodillos-grandes-0bd786/foto-7.jpeg"
+          ],
+          "descripcion": "Rodillos grandes para Cerámica. Varios modelos."
         }
       ]
     }
