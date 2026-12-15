@@ -14,6 +14,18 @@
             "catalogo/productos/r2d2-c8b76f/foto-1.jpeg"
           ],
           "descripcion": "R2D2 Gigante para display"
+        },
+        {
+          "id": "futbol-5cb198",
+          "nombre": "Futbol",
+          "categoria": "Figuras",
+          "tamano": "",
+          "precio": 7000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/futbol-5cb198/foto-1.jpeg"
+          ],
+          "descripcion": "Kit Futbol. Botines, pelota y arco"
         }
       ]
     },
