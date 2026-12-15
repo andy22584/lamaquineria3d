@@ -18,6 +18,18 @@
             "catalogo/productos/set-decorativo-acanalado-09841c/foto-1.jpeg"
           ],
           "descripcion": ""
+        },
+        {
+          "id": "bandeja-ovalada-632a85",
+          "nombre": "Bandeja Ovalada",
+          "categoria": "Home & Deco",
+          "tamano": "",
+          "precio": 40000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/bandeja-ovalada-632a85/foto-1.jpeg"
+          ],
+          "descripcion": "Bandeja Ovalada"
         }
       ]
     },
