@@ -6,7 +6,20 @@
     },
     {
       "nombre": "Home & Deco",
-      "productos": []
+      "productos": [
+        {
+          "id": "set-decorativo-acanalado-09841c",
+          "nombre": "Set Decorativo Acanalado",
+          "categoria": "Home & Deco",
+          "tamano": "",
+          "precio": 35000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/set-decorativo-acanalado-09841c/foto-1.jpeg"
+          ],
+          "descripcion": ""
+        }
+      ]
     },
     {
       "nombre": "Sensoriales",
