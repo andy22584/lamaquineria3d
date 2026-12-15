@@ -121,7 +121,22 @@
     },
     {
       "nombre": "Cortantes Galletitas",
-      "productos": []
+      "productos": [
+        {
+          "id": "toy-story-2c6b37",
+          "nombre": "Toy Story",
+          "categoria": "Cortantes Galletitas",
+          "tamano": "",
+          "precio": 1000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/toy-story-2c6b37/foto-1.jpg",
+            "catalogo/productos/toy-story-2c6b37/foto-2.jpg",
+            "catalogo/productos/toy-story-2c6b37/foto-3.jpeg"
+          ],
+          "descripcion": "Cortantes para Galletitas Toy Story"
+        }
+      ]
     }
   ]
 }
