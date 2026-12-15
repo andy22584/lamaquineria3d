@@ -42,6 +42,18 @@
             "catalogo/productos/caja-redonda-con-tapa-644088/foto-1.jpeg"
           ],
           "descripcion": "Caja redonda con Tapa"
+        },
+        {
+          "id": "cuenco-calado-cb3cbc",
+          "nombre": "Cuenco Calado",
+          "categoria": "Home & Deco",
+          "tamano": "",
+          "precio": 18000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/cuenco-calado-cb3cbc/foto-1.jpeg"
+          ],
+          "descripcion": "Cuenco Calado"
         }
       ]
     },
