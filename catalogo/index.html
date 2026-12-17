@@ -577,7 +577,12 @@
             try {
                 const res = await fetch('data.json');
                 const data = await res.json();
-                categorias = data.categorias || [];
+                // Un producto sin "publicado" (todo lo cargado antes del
+                // panel soportar borradores) se sigue mostrando. Una
+                // categoria que queda sin productos visibles no aparece.
+                categorias = (data.categorias || [])
+                    .map((cat) => ({ ...cat, productos: cat.productos.filter((p) => p.publicado !== false) }))
+                    .filter((cat) => cat.productos.length > 0);
             } catch (err) {
                 estadoEl.textContent = 'No se pudo cargar el catálogo. Probá de nuevo más tarde.';
                 return;
