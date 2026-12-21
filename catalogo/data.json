@@ -263,7 +263,7 @@
             "catalogo/productos/reno-navide-o-6accf0/foto-1.jpg"
           ],
           "descripcion": "",
-          "publicado": false
+          "publicado": true
         },
         {
           "id": "reno-con-bufanda-a702dc",
@@ -276,7 +276,7 @@
             "catalogo/productos/reno-con-bufanda-a702dc/foto-1.jpeg"
           ],
           "descripcion": "Reno con Bufanda de 23 cm de alto",
-          "publicado": false
+          "publicado": true
         },
         {
           "id": "adornos-navide-os-1-ac4662",
@@ -289,7 +289,7 @@
             "catalogo/productos/adornos-navide-os-1-ac4662/foto-1.jpeg"
           ],
           "descripcion": "Adornos Navideños 1",
-          "publicado": false
+          "publicado": true
         },
         {
           "id": "adornos-navide-os-2-ab1244",
@@ -302,7 +302,7 @@
             "catalogo/productos/adornos-navide-os-2-ab1244/foto-1.jpeg"
           ],
           "descripcion": "Adornos Navideños 2",
-          "publicado": false
+          "publicado": true
         }
       ]
     }
