@@ -251,7 +251,21 @@
     },
     {
       "nombre": "Navidad",
-      "productos": []
+      "productos": [
+        {
+          "id": "reno-navide-o-6accf0",
+          "nombre": "Reno Navideño",
+          "categoria": "Navidad",
+          "tamano": "",
+          "precio": 4000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/reno-navide-o-6accf0/foto-1.jpg"
+          ],
+          "descripcion": "",
+          "publicado": false
+        }
+      ]
     }
   ]
 }
