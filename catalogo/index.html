@@ -453,6 +453,7 @@
         const eyebrowEl = document.getElementById('eyebrow-count');
 
         let categorias = [];
+        const TODOS = '__todos__';
         let categoriaActiva = null;
 
         function formatearPrecio(precio, moneda) {
@@ -469,6 +470,19 @@
 
         function renderizarTabs() {
             tabsEl.innerHTML = '';
+
+            const totalProductos = categorias.reduce((acc, c) => acc + c.productos.length, 0);
+            const btnTodos = document.createElement('button');
+            btnTodos.type = 'button';
+            btnTodos.className = 'tab' + (categoriaActiva === TODOS ? ' active' : '');
+            btnTodos.textContent = `Todos (${totalProductos})`;
+            btnTodos.addEventListener('click', () => {
+                categoriaActiva = TODOS;
+                renderizarTabs();
+                renderizarGrid();
+            });
+            tabsEl.appendChild(btnTodos);
+
             categorias.forEach((cat) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -484,15 +498,21 @@
         }
 
         function renderizarGrid() {
-            const cat = categorias.find((c) => c.nombre === categoriaActiva);
+            // En "Todos" cada producto conserva su propia categoria real (para
+            // el modal) en vez de agruparse bajo una categoria "Todos" artificial.
+            const items = categoriaActiva === TODOS
+                ? categorias.flatMap((cat) => cat.productos.map((p) => ({ producto: p, categoria: cat })))
+                : (categorias.find((c) => c.nombre === categoriaActiva)?.productos || [])
+                    .map((p) => ({ producto: p, categoria: categorias.find((c) => c.nombre === categoriaActiva) }));
+
             gridEl.innerHTML = '';
-            if (!cat || cat.productos.length === 0) {
+            if (items.length === 0) {
                 estadoEl.textContent = 'Todavía no hay productos publicados en esta categoría.';
                 estadoEl.style.display = '';
                 return;
             }
             estadoEl.style.display = 'none';
-            cat.productos.forEach((p) => {
+            items.forEach(({ producto: p, categoria: cat }) => {
                 const card = document.createElement('div');
                 card.className = 'card';
                 card.innerHTML = `
@@ -595,7 +615,7 @@
                 estadoEl.textContent = 'Todavía no hay productos publicados.';
                 return;
             }
-            categoriaActiva = categorias[0].nombre;
+            categoriaActiva = TODOS;
             renderizarTabs();
             renderizarGrid();
         }
