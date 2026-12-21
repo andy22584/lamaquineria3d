@@ -264,6 +264,19 @@
           ],
           "descripcion": "",
           "publicado": false
+        },
+        {
+          "id": "reno-con-bufanda-a702dc",
+          "nombre": "Reno con Bufanda",
+          "categoria": "Navidad",
+          "tamano": "",
+          "precio": 23000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/reno-con-bufanda-a702dc/foto-1.jpeg"
+          ],
+          "descripcion": "Reno con Bufanda de 23 cm de alto",
+          "publicado": false
         }
       ]
     }
