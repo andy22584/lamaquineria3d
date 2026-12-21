@@ -290,6 +290,19 @@
           ],
           "descripcion": "Adornos Navideños 1",
           "publicado": false
+        },
+        {
+          "id": "adornos-navide-os-2-ab1244",
+          "nombre": "Adornos Navideños 2",
+          "categoria": "Navidad",
+          "tamano": "",
+          "precio": 1500.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/adornos-navide-os-2-ab1244/foto-1.jpeg"
+          ],
+          "descripcion": "Adornos Navideños 2",
+          "publicado": false
         }
       ]
     }
