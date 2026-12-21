@@ -108,6 +108,19 @@
             "catalogo/productos/fidget-estrella-ea97aa/foto-1.jpeg"
           ],
           "descripcion": "Fidget Estrella"
+        },
+        {
+          "id": "cubo-infinito-beb6d5",
+          "nombre": "Cubo Infinito",
+          "categoria": "Sensoriales",
+          "tamano": "",
+          "precio": 4000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/cubo-infinito-beb6d5/foto-1.jpeg"
+          ],
+          "descripcion": "Cubo Infinito Antistress",
+          "publicado": false
         }
       ]
     },
