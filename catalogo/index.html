@@ -246,6 +246,27 @@
 
     .card:hover .card-foto-wrap img { transform: scale(1.06); }
 
+    /* Foto recien subida: GitHub Pages puede tardar en desplegarla, y una
+       vez que devuelve 404 lo cachea 4 horas -- mientras tanto mostramos
+       este cartel en vez del icono roto, reintentando solos (ver JS). */
+    .img-estado {
+        display: none;
+        position: absolute;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 16px;
+        font-size: .8rem;
+        color: var(--gray-300);
+    }
+
+    .card-foto-wrap.img-cargando .img-estado,
+    .card-foto-wrap.img-no-disponible .img-estado { display: flex; }
+
+    .card-foto-wrap.img-cargando img,
+    .card-foto-wrap.img-no-disponible img { visibility: hidden; }
+
     .badge-count {
         position: absolute;
         bottom: 8px;
@@ -468,6 +489,53 @@
             return '/' + pathRepoRelativo;
         }
 
+        const MAX_INTENTOS_FOTO = 12;
+        const INTERVALO_REINTENTO_MS = 10000;
+
+        // GitHub Pages cachea las respuestas 404 hasta 4 horas, igual que a
+        // una foto real -- si alguien mira el catalogo justo despues de subir
+        // un producto y el deploy todavia no termino, un simple refresh no
+        // alcanza. Reintenta con un query param nuevo cada vez (evita pegarle
+        // siempre a la misma respuesta cacheada) y muestra un cartel en vez
+        // del icono de imagen rota mientras tanto.
+        function cargarImagenConReintento(imgEl, wrapEl, urlBase) {
+            let intento = 0;
+            wrapEl.classList.add('img-cargando');
+            wrapEl.classList.remove('img-no-disponible');
+
+            function intentar() {
+                intento++;
+                imgEl.onload = () => {
+                    wrapEl.classList.remove('img-cargando', 'img-no-disponible');
+                };
+                imgEl.onerror = () => {
+                    if (intento < MAX_INTENTOS_FOTO) {
+                        setTimeout(intentar, INTERVALO_REINTENTO_MS);
+                    } else {
+                        wrapEl.classList.remove('img-cargando');
+                        wrapEl.classList.add('img-no-disponible');
+                        wrapEl.querySelector('.img-estado').textContent = 'Imagen no disponible';
+                    }
+                };
+                imgEl.src = urlBase + (urlBase.includes('?') ? '&' : '?') + '_r=' + Date.now();
+            }
+            intentar();
+        }
+
+        // Misma logica, sin cartel de texto (para el carrusel del modal, que
+        // no tiene un wrapper por foto) -- solo reintenta en silencio.
+        function cargarImagenConReintentoSimple(imgEl, urlBase) {
+            let intento = 0;
+            function intentar() {
+                intento++;
+                imgEl.onerror = () => {
+                    if (intento < MAX_INTENTOS_FOTO) setTimeout(intentar, INTERVALO_REINTENTO_MS);
+                };
+                imgEl.src = urlBase + (urlBase.includes('?') ? '&' : '?') + '_r=' + Date.now();
+            }
+            intentar();
+        }
+
         function renderizarTabs() {
             tabsEl.innerHTML = '';
 
@@ -517,7 +585,8 @@
                 card.className = 'card';
                 card.innerHTML = `
                     <div class="card-foto-wrap">
-                        <img src="${urlAsset(p.fotos[0])}" alt="${escaparHtml(p.nombre)}" loading="lazy">
+                        <span class="img-estado">Cargando foto...</span>
+                        <img alt="${escaparHtml(p.nombre)}" loading="lazy">
                         ${p.fotos.length > 1 ? `<span class="badge-count">1 / ${p.fotos.length} fotos</span>` : ''}
                     </div>
                     <div class="card-body">
@@ -529,6 +598,7 @@
                 `;
                 card.addEventListener('click', () => abrirModal(p, cat));
                 gridEl.appendChild(card);
+                cargarImagenConReintento(card.querySelector('img'), card.querySelector('.card-foto-wrap'), urlAsset(p.fotos[0]));
             });
         }
 
@@ -560,9 +630,9 @@
             carruselDots.innerHTML = '';
             producto.fotos.forEach((foto, i) => {
                 const img = document.createElement('img');
-                img.src = urlAsset(foto);
                 img.alt = `${producto.nombre} (${i + 1})`;
                 carruselTrack.appendChild(img);
+                cargarImagenConReintentoSimple(img, urlAsset(foto));
                 const dot = document.createElement('span');
                 if (i === 0) dot.classList.add('active');
                 carruselDots.appendChild(dot);
