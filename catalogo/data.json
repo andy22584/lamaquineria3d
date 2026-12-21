@@ -277,6 +277,19 @@
           ],
           "descripcion": "Reno con Bufanda de 23 cm de alto",
           "publicado": false
+        },
+        {
+          "id": "adornos-navide-os-1-ac4662",
+          "nombre": "Adornos Navideños 1",
+          "categoria": "Navidad",
+          "tamano": "",
+          "precio": 1500.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/adornos-navide-os-1-ac4662/foto-1.jpeg"
+          ],
+          "descripcion": "Adornos Navideños 1",
+          "publicado": false
         }
       ]
     }
