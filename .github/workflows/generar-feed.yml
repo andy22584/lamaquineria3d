@@ -26,18 +26,3 @@ jobs:
           git add catalogo/feed.csv
           git diff --cached --quiet || git commit -m "chore: actualizar feed de catalogo (auto)"
           git push
-
-      # Dispara la sincronizacion del catalogo nativo de WhatsApp (via
-      # Baileys) con catalogo/data.json -- paridad con el feed.csv de
-      # arriba, que es para Meta Commerce Manager. Workflow de n8n:
-      # docker-sbc/n8n-workflows/catalogo-sincronizar.json. El X-Site-Key
-      # ya es publico (va tal cual en el JS de index.html), por eso no
-      # hace falta un secret de Actions para esto. continue-on-error:
-      # si el bot de WhatsApp esta caido no tiene que romper el feed de
-      # Meta, que ya se publico bien arriba.
-      - name: Sincronizar catalogo de WhatsApp
-        continue-on-error: true
-        run: |
-          curl -fsS --max-time 15 -X POST https://internal.lamaquineria3d.com.ar/webhook/catalogo-sincronizar \
-            -H "Origin: https://www.lamaquineria3d.com.ar" \
-            -H "X-Site-Key: 24e869f6d8c42b70a9ba08650708f1f2cd7f61acd44fb4db"
