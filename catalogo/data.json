@@ -316,6 +316,19 @@
           ],
           "descripcion": "Adornos Navideños 2",
           "publicado": true
+        },
+        {
+          "id": "portavela-navide-o-f164f2",
+          "nombre": "Portavela Navideño",
+          "categoria": "Navidad",
+          "tamano": "",
+          "precio": 10000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/portavela-navide-o-f164f2/foto-1.jpeg"
+          ],
+          "descripcion": "Portavela Navideño",
+          "publicado": false
         }
       ]
     }
