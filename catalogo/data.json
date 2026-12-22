@@ -331,6 +331,10 @@
           "publicado": true
         }
       ]
+    },
+    {
+      "nombre": "Fútbol",
+      "productos": []
     }
   ]
 }
