@@ -317,6 +317,19 @@
           ],
           "descripcion": "Portavela Navideño",
           "publicado": true
+        },
+        {
+          "id": "ciervo-cuernos-dorados-a9c989",
+          "nombre": "Ciervo Cuernos Dorados",
+          "categoria": "Navidad",
+          "tamano": "",
+          "precio": 5000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/ciervo-cuernos-dorados-a9c989/foto-1.jpeg"
+          ],
+          "descripcion": "Ciervo Cuernos Dorados",
+          "publicado": false
         }
       ]
     },
