@@ -348,6 +348,22 @@
           ],
           "descripcion": "Kit Futbol. Botines, pelota y arco",
           "publicado": true
+        },
+        {
+          "id": "cancha-de-san-lorenzo-4ebd19",
+          "nombre": "Cancha de San Lorenzo",
+          "categoria": "Fútbol",
+          "tamano": "",
+          "precio": 50000.0,
+          "moneda": "ARS",
+          "fotos": [
+            "catalogo/productos/cancha-de-san-lorenzo-4ebd19/foto-1.jpeg",
+            "catalogo/productos/cancha-de-san-lorenzo-4ebd19/foto-2.jpeg",
+            "catalogo/productos/cancha-de-san-lorenzo-4ebd19/foto-3.jpeg",
+            "catalogo/productos/cancha-de-san-lorenzo-4ebd19/foto-4.jpeg"
+          ],
+          "descripcion": "Cancha de San Lorenzo",
+          "publicado": false
         }
       ]
     }
