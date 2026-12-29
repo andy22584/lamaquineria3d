@@ -363,7 +363,7 @@
             "catalogo/productos/cancha-de-san-lorenzo-4ebd19/foto-4.jpeg"
           ],
           "descripcion": "Cancha de San Lorenzo",
-          "publicado": false
+          "publicado": true
         }
       ]
     }
